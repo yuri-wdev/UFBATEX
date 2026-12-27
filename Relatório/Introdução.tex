@@ -1,0 +1,106 @@
+\documentclass[12pt, a4paper, oneside]{article}
+
+\usepackage[top=3cm, bottom=2cm, left=3cm, right=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{changepage}
+\usepackage{booktabs}
+\usepackage[labelsep=endash, font=small, skip=6pt]{caption}
+\usepackage{graphicx}
+\usepackage[labelsep=endash, font=small, skip=6pt, justification=centering]{caption}
+\newcommand{\fonte}[1]{\par\vspace{3pt}{\small\noindent Fonte: #1\par}}
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+\titleformat{\section}[hang]{\normalfont\normalsize\bfseries}{\thesection}{0.3em}{}
+\titleformat{\subsection}[hang]{\normalfont\normalsize}{\thesubsection}{0.3em}{}
+\titleformat{\subsubsection}[hang]{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.3em}{}
+\titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries\itshape}{\theparagraph}{0.3em}{}
+\titleformat{\subparagraph}[hang]{\normalfont\normalsize\itshape}{\thesubparagraph}{0.3em}{}
+
+\titlespacing*{\section}{0pt}{0pt}{1.5\baselineskip}
+\titlespacing*{\subsection}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+\titlespacing*{\paragraph}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+\titlespacing*{\subparagraph}{0pt}{1.5\baselineskip}{1.5\baselineskip}
+
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+
+\renewcommand{\footnotesize}{\fontsize{10}{12}\selectfont}
+\setlength{\footnotesep}{6pt}
+\makeatletter
+\renewcommand\@makefntext[1]{%
+  \parindent=0pt\parskip=0pt\noindent\@hangfrom{\@makefnmark\,}#1}
+\makeatother
+\setlength{\skip\footins}{14pt plus 2pt minus 2pt}   % texto -> filete
+\renewcommand{\footnoterule}{\kern-3pt\hrule width 5cm height 0.4pt\kern 6pt} 
+
+\usepackage{changepage}
+
+\newenvironment{citacaolonga}
+  {\par\vspace{1.5\baselineskip}%
+   \begin{adjustwidth}{4cm}{0cm}%
+   \singlespacing\fontsize{10}{12}\selectfont
+   \setlength{\parindent}{0pt}\ignorespaces}
+  {\par\end{adjustwidth}\vspace{1.0\baselineskip}}
+
+\begin{document}
+\singlespacing  
+\thispagestyle{empty}
+
+\section{INTRODUÇÃO}
+Texto da introdução Texto da introdução Texto da introdução Texto da
+introdução Texto da introdução Texto da introdução O conceito foi proposto em 1990.\footnote{Ver SOBRENOME, Nome. \textit{Título}. Cidade: Editora, 1990. p. 12.}
+
+\subsection{SUBTÍTULO}
+Texto da subseção Texto da subseção Texto da subseção Texto da subseção
+Texto da subseção Texto da subseção
+
+\subsubsection{Subtítulo}
+Texto da subseção Texto da subseção Texto da subseção Texto da subseção
+Texto da subseção Texto da subseção
+
+\paragraph{Subtítulo da seção quaternária}
+Texto da seção quaternária.
+
+\subparagraph{Subtítulo da seção quinária}
+Texto da seção quinária:
+\begin{citacaolonga}
+    Texto da citação direta, com mais de três linhas, copiado exatamente como no original, sem aspas. (SILVA, 2020, p. 15).
+\end{citacaolonga}
+
+\newpage
+\thispagestyle{empty}
+\begin{figure}[htbp]
+  \centering
+  \caption{Título da figura}
+  \includegraphics[width=0.6\textwidth]{imagem_teste.jpeg}
+  \fonte{Elaborado pelo autor (2026).}
+  \label{fig:grafico}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Título da tabela}
+  \begin{tabular}{lcc}
+    \toprule
+    Item & Quantidade & Valor (R\$) \\
+    \midrule
+    Alpha & 10 & 25,00 \\
+    Beta  & 7  & 14,50 \\
+    Gama  & 3  & 9,90 \\
+    \bottomrule
+  \end{tabular}
+  \fonte{Elaborado pelo autor (2026).}
+  \label{tab:itens}
+\end{table}
+
+\end{document}
